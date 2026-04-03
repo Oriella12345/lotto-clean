@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Mood Lottery | 오늘 나의 행운</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* 모바일 웹 앱 느낌을 주기 위한 기본 스타일 */
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f8f9fa;
+        -webkit-tap-highlight-color: transparent;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="module" src="/src/main.tsx"></script>
+
+    <script>
+      /**
+       * @param {string} mood - 선택된 기분 (🔥, ⚡ 등)
+       * @param {string} numbers - 생성된 번호 문자열 (예: "7, 12, 19...")
+       */
+      window.shareToLotto = function (mood, numbers) {
+        const shareTitle = "🍀 오늘 나의 행운 번호 도착!";
+        const shareText = `지금 내 기분은 [${mood}]! \n오늘 나에게 온 행운의 번호는 [${numbers}] 입니다. \n\n당신의 행운도 지금 확인해보세요! 👇`;
+        const shareUrl = window.location.origin; // 배포된 앱 주소 자동 인식
+
+        if (navigator.share) {
+          navigator
+            .share({
+              title: shareTitle,
+              text: shareText,
+              url: shareUrl,
+            })
+            .then(() => console.log("공유 성공!"))
+            .catch((error) => console.log("공유 취소 또는 실패", error));
+        } else {
+          // Web Share API를 지원하지 않는 브라우저(PC 등) 처리
+          const tempInput = document.createElement("textarea");
+          tempInput.value = `${shareText}\n${shareUrl}`;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+          alert("공유 문구가 복사되었습니다! 원하는 곳에 붙여넣어 주세요.");
+        }
+      };
+    </script>
+  </body>
+</html>
